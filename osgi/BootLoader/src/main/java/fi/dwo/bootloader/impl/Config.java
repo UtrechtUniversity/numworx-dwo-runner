@@ -91,7 +91,7 @@ public class Config implements ManagedService {
 		if (admin != null) {
 			String pid = context.getBundle().getSymbolicName();
 			try {
-				Configuration c = admin.getConfiguration(pid);
+				Configuration c = admin.getConfiguration(pid, "?");
 				Dictionary<String, Object> dict = c.getProperties();
 				if (dict == null)
 					dict = new Hashtable<String, Object>();
