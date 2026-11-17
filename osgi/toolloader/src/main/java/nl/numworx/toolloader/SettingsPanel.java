@@ -13,9 +13,9 @@ import java.util.Dictionary;
 import java.util.HashMap;
 import java.util.Hashtable;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
-import java.util.Vector;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
@@ -46,12 +46,10 @@ import nl.uu.fi.dwo.rest.DwoLocale;
 import nl.uu.fi.dwo.rest.dom.entities.DomContext;
 import nl.uu.fi.dwo.rest.dom.entities.DomDwoProfile;
 import nl.uu.fi.dwo.rest.dom.entities.DomHasRole;
-import nl.uu.fi.dwo.rest.dom.entities.DomId;
 import nl.uu.fi.dwo.rest.dom.entities.DomLoginContext;
 import nl.uu.fi.dwo.rest.dom.entities.DomSchoolRoleAndClassV2;
 import nl.uu.fi.dwo.rest.dom.entities.DomSchoolsRolesAndClassesV2;
 import nl.uu.fi.dwo.rest.dom.entities.DomStudentModelContext;
-import nl.uu.fi.dwo.rest.dom.entities.DomStudentModelContextId;
 import nl.uu.fi.dwo.rest.dom.entities.DomUserFull;
 import nl.uu.fi.dwo.rest.exceptions.Dwo2Exception;
 import nl.uu.fi.dwo.rest.exceptions.Dwo2ExceptionCode;
@@ -272,6 +270,8 @@ public class SettingsPanel extends JPanel implements ItemListener {
 		language = new JComboBox<String>(new String[] {"nl", "en" });
 		s = (String) config.getProperty("language");
 		if (s != null) language.setSelectedItem(s);
+		Locale.setDefault(Locale.forLanguageTag(language.getSelectedItem().toString()));
+		language.addItemListener(this);
 		line.add(language);
 		add(line);
 		add(Box.createVerticalStrut(20));
@@ -364,7 +364,9 @@ public class SettingsPanel extends JPanel implements ItemListener {
 						}
 				}
 				selectAfterLogin();
-
+			} else if (e.getSource() == language) {
+				Locale.setDefault(Locale.forLanguageTag(language.getSelectedItem().toString()));
+				modelselect.repaint();
 			}
 		}
 		
