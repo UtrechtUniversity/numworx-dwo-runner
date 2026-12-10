@@ -365,7 +365,9 @@ public class SettingsPanel extends JPanel implements ItemListener {
 				}
 				selectAfterLogin();
 			} else if (e.getSource() == language) {
-				Locale.setDefault(Locale.forLanguageTag(language.getSelectedItem().toString()));
+				Locale l = Locale.forLanguageTag(language.getSelectedItem().toString());
+				System.getLogger(getClass().getName()).log(System.Logger.Level.ERROR, "locale = " + l);
+				Locale.setDefault(l);
 				modelselect.repaint();
 			}
 		}
