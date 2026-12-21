@@ -1,5 +1,6 @@
 package nl.numworx.toolloader;
 
+import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
@@ -300,7 +301,9 @@ public class SettingsPanel extends JPanel implements ItemListener {
 		okBtn = new JButton("OK");
 		line.add(okBtn);
 		line.add(Box.createGlue());
-		cancelBtn = new JButton("Annuleer");
+		cancelBtn = new JButton("WIS ALLES");
+		cancelBtn.setForeground(Color.red);
+		cancelBtn.setContentAreaFilled(true);
 		line.add(cancelBtn);
 		add(line);
 		
@@ -365,7 +368,9 @@ public class SettingsPanel extends JPanel implements ItemListener {
 				}
 				selectAfterLogin();
 			} else if (e.getSource() == language) {
-				Locale.setDefault(Locale.forLanguageTag(language.getSelectedItem().toString()));
+				Locale l = Locale.forLanguageTag(language.getSelectedItem().toString());
+				System.getLogger(getClass().getName()).log(System.Logger.Level.DEBUG, "locale = " + l);
+				Locale.setDefault(l);
 				modelselect.repaint();
 			}
 		}
