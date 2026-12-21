@@ -3,14 +3,11 @@
 	<parent>
         <groupId>nl.uu.fi.dwo</groupId>
         <artifactId>dwo</artifactId>
-        <version>3.0.1</version>
+        <version>3.0.3</version>
 	</parent>
   <artifactId>runner-parent</artifactId>
   <version>3.0.3-SNAPSHOT</version>
   <packaging>pom</packaging>
-  <properties>
-	<dwo.version>${dwoVersion}</dwo.version>
-  </properties>
   <modules>
 	<module>osgi-jxbrowser-bundles</module>
 	<module>osgi</module>
